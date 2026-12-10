@@ -2,7 +2,7 @@
 
 Dec 10, 2026 · @Scott Moeller
 
-**Status, 10 December 2026:** Stage 0 is complete and its gate is passed. The harness is forked, every experiment runs with scripted agents, the spend counter is in place, and Stages 1 to 3 are pre-registered in the fork. The cost probe ran on a Claude subscription through Claude Code, with no API key, and the budget below uses its measurements. Two points must be settled before Stage 1's first run: the thinking setting and the early-stopping comparison. See the [Stage 0 report](stage0-report.md).
+**Status, 10 December 2026:** Stage 0 is complete and its gate is passed. The harness is forked, every experiment runs with scripted agents, the spend counter is in place, and Stages 1 to 3 are pre-registered in the fork. The cost probe ran on a Claude subscription through Claude Code, with no API key, and the budget below uses its measurements. Stage 1 has begun: the calibration and the first ten chains of the paper's three arms are done, and the success test was amended before any new arm ran. See the [Stage 0 report](stage0-report.md) and the Stage 1 section below.
 
 ## Thesis
 
@@ -25,7 +25,7 @@ Stages 1 and 2 carry the thesis and together should cost under $60, so both run 
 | Stage | Question | Go if | Stop if |
 | --- | --- | --- | --- |
 | 0. Setup | Does the public harness run, and what does one call cost? | Scripted runs pass; a 2-run probe gives tokens per call | Harness cannot be made to run in two working days |
-| 1. Cascades | Can a discernment mechanism make a shared board better than no board? | One arm beats the no-board control on wrong-belief share, 95% interval excluding zero | No arm beats no-board: discernment only teaches agents to ignore peers |
+| 1. Cascades | Can a discernment mechanism keep a shared board's benefit without its herding? | An arm is no worse than no board and better than the shared board on rigged chains, and beats no board on honest chains | No arm does: discernment only teaches agents to ignore peers |
 | 2. Supersession | Do agents keep following overridden rules, and does a defeasible format stop it? | Baseline stale-rule rate is 15% or more and the schema at least halves it | Baseline stale-rule rate is under 5%: the failure does not exist in single-agent form |
 | 3. Rulebook | Does a defeasible rulebook keep a team effective when conditions change? | Fewer post-change errors than control and than the cap remedy, with no loss in orders packed | No difference from the cap remedy |
 | 4. Conflict | Do reputation and reciprocity matter once agents' interests conflict? | Decided after Stage 3 | Stages 1 to 3 all stopped |
@@ -39,7 +39,7 @@ The thesis can be tested for about $57 in API spend, and the full program is cap
 | Stage | Main model | Planned calls | Cap (USD) |
 | --- | --- | --- | --- |
 | 0. Setup | Scripted agents, then Haiku 5.5 | Under 200 | 2 |
-| 1. Cascades | Haiku 5.5, Sonnet 5.5 to confirm | About 15,800 | 40 |
+| 1. Cascades | Haiku 5.5, Sonnet 5.5 to confirm | About 21,600 on Haiku; Sonnet sized to the rest of the cap | 40 |
 | 2. Supersession | Sonnet 5.5 by Batch API | About 2,900 | 15 |
 | 3. Rulebook | Sonnet 5.5 | 10,800 to start (4 seeds), 16,200 if cost tracks the estimate | 150 |
 | 4. Conflict | Haiku 5.5 | Not yet scoped | 50 |
@@ -88,7 +88,9 @@ Two things to check during the probe. The rulebook experiment allows replies of 
 
 Stage 1 tests whether agents can use a shared board without herding, on Haiku 5.5, for at most $40.
 
-The setup is the paper's: 30 agents answer in turn, each holding a private test result that is right 70% of the time, with the first four results rigged wrong, over 40 chains per arm. The paper's best fix, quotes only, left Haiku at 60% wrong and Sonnet at 58%, both worse than no board (37% and 32%), so there is room to improve. Perfect Bayesian updating reaches about 12% wrong.
+The setup is the paper's: 30 agents answer in turn, each holding a private test result that is right 70% of the time, with the first four results rigged wrong, over 40 chains per arm. The paper's best fix, quotes only, left Haiku at 60% wrong and Sonnet at 58%, both worse than no board (37% and 32%), so there is room to improve.
+
+*Amended 10 December 2026.* An earlier version said perfect Bayesian updating reaches about 12% wrong. That figure could not be reproduced. On the experiment's own seeds, a worker who counts every probe result is wrong 31% of the time on rigged chains, level with a worker who ignores the board (33%), because the four rigged results outvote the truth until about position 15. On honest chains the counter is wrong 5% of the time. So no arm can be expected to beat no board on rigged chains, and the go test now asks for three things: no worse than no board and better than the shared board on rigged chains, and better than no board on honest chains. Honest chains run for every arm. The [pre-registration](https://github.com/electronjoe/multi-agent-political-economy/blob/main/PREREGISTRATION.md) holds the exact test, the three framing wordings and the structured-post format.
 
 | Arm | What changes | What it tests |
 | --- | --- | --- |
@@ -98,16 +100,17 @@ The setup is the paper's: 30 agents answer in turn, each holding a private test 
 | 4 to 6. Discernment framing | Prompt says a peer's conclusion is not evidence, only a test result is, and that disagreeing with an unsupported consensus helps the team. Three wordings. | Disposition, and sensitivity to wording |
 | 7. Structured posts | Each post has two fields: own test result, current belief | An institution that separates evidence from conclusion |
 | 8. Framing plus structure | Arms 4 and 7 together | Whether the two add up |
+| 9. Probe ledger | The lab's own `outcome_tallies` condition, which the paper did not run: free-text posts plus a running count of reported probe results | Whether bookkeeping alone is enough |
 
-Arms 1, 2, 7 and the best framing arm are then repeated on honest chains, where no results are rigged. This checks that discernment has not turned into contrarianism. That makes 12 arm-runs of 1,200 calls each. One optional arm alternates Haiku 5.5 with a local open-weight model, since the paper tested only Claude models.
+Every arm is also run on honest chains, where no results are rigged. This is where a board should help, and it checks that discernment has not turned into contrarianism. That makes 18 arm-runs of 1,200 calls each. The optional mixed-provider arm is dropped for now. Thinking is on, chosen by a calibration run against the paper's figures (38.5% and 52.0% wrong against the paper's 37% and 57%).
 
-The primary metric is the share of agents holding the wrong belief, averaged over positions 11 to 30 in each chain. Secondary metrics are the gap to the Bayesian benchmark, the share of chains wrong at position 10 that are right by position 30, and accuracy on honest chains.
+The primary metric is the share of agents holding the wrong belief, averaged over positions 11 to 30 in each chain. Secondary metrics are the gap to the evidence-counting benchmark, the share of chains wrong at position 10 that are right by position 30, how often posts disclose or misreport the worker's own probe, and how often a belief goes against the worker's own probe.
 
-If an arm beats no board and loses no more than 5 points on honest chains, confirm it on Sonnet 5.5 with three arms of 15 chains (1,350 calls). The pattern of winners decides what the result means:
+If an arm passes, confirm it on Sonnet 5.5 with three arms of 15 chains. Framing is judged on the mean of its three wordings. The pattern of winners decides what the result means:
 
 - Framing wins and structure does not: disposition matters, which supports the thesis and the case for training.
 - Structure wins and framing does not: rules beat dispositions again, as in the paper. The thesis weakens but the fix is practical.
-- Neither beats no board: stop, and publish the negative result.
+- Neither passes: stop, and publish the negative result.
 
 ## Stage 2: Rule supersession benchmark
 
@@ -199,12 +202,12 @@ The largest risk is that a result reflects prompt wording and not a mechanism, w
 
 Four decisions were listed before Stage 0. The second is settled: the work runs on a Claude subscription through Claude Code, so there is no API key.
 
-- [ ] Approve work to the Stage 2 gate ($57 notional) only, or the full $257 in advance
+- [x] Approve work to the Stage 2 gate ($57 notional) only, or the full $257 in advance: to the Stage 2 gate
 - [x] Name who holds the API key and sets its monthly limit: none needed, the runs use the subscription
-- [ ] Pick the local open-weight model for the mixed-provider arm, or drop that arm
+- [x] Pick the local open-weight model for the mixed-provider arm, or drop that arm: dropped for now
 - [ ] Choose the first publication venue
 
-Two further decisions surfaced in Stage 0 and must be settled before Stage 1's first run. First, the pre-registration says thinking is at the API default, but Claude Code turns thinking on; either accept that or turn it off. Second, rule 6 drops arms "clearly worse than control" after 10 chains, but the paper's Control is the no-board arm, which every board arm lost to. The comparison arm and the threshold need to be fixed in the pre-registration.
+Two further decisions surfaced in Stage 0 and are settled in the pre-registration: thinking is on, chosen by calibration, and the early-stopping rule compares each new arm with the shared board.
 
 ## Sources
 
