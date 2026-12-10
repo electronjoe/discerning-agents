@@ -2,7 +2,7 @@
 
 Dec 10, 2026 · @Scott Moeller
 
-**Status, 10 December 2026:** Stage 0 is partly complete. The harness is forked, every experiment runs with scripted agents, the spend counter is in place, and Stages 1 to 3 are pre-registered in the fork. The paid cost probe is waiting for API credentials. See the [Stage 0 report](stage0-report.md).
+**Status, 10 December 2026:** Stage 0 is complete and its gate is passed. The harness is forked, every experiment runs with scripted agents, the spend counter is in place, and Stages 1 to 3 are pre-registered in the fork. The cost probe ran on a Claude subscription through Claude Code, with no API key, and the budget below uses its measurements. Two points must be settled before Stage 1's first run: the thinking setting and the early-stopping comparison. See the [Stage 0 report](stage0-report.md).
 
 ## Thesis
 
@@ -41,10 +41,12 @@ The thesis can be tested for about $57 in API spend, and the full program is cap
 | 0. Setup | Scripted agents, then Haiku 5.5 | Under 200 | 2 |
 | 1. Cascades | Haiku 5.5, Sonnet 5.5 to confirm | About 15,800 | 40 |
 | 2. Supersession | Sonnet 5.5 by Batch API | About 2,900 | 15 |
-| 3. Rulebook | Sonnet 5.5 | Set from Stage 0 measurement | 150 |
+| 3. Rulebook | Sonnet 5.5 | 10,800 to start (4 seeds), 16,200 if cost tracks the estimate | 150 |
 | 4. Conflict | Haiku 5.5 | Not yet scoped | 50 |
 
-The caps assume a cascade call uses at most 3,000 input and 1,000 output tokens, and a supersession prompt at most 4,000 and 800. Stage 0 replaces both assumptions with measured figures before any cap is spent. *(Not yet replaced: the probe has not run. The fixed part of a cascade prompt measures about 2,000 characters, roughly 500 to 700 tokens, before any board posts are added.)*
+The caps first assumed that a cascade call uses at most 3,000 input and 1,000 output tokens, and a supersession prompt at most 4,000 and 800. Stage 0 measured the first on Haiku 5.5: a cascade call averages about 3,440 input tokens (6,470 for the last worker) and 1,063 output tokens with thinking on, or 429 with it off. At those figures Stage 1 costs about $38 with thinking on and $24 with it off, against its $40 cap. A rulebook action starts at about 4,800 prompt tokens and adds about 480 per action, which puts a 20-day Sonnet team at about $7.50. The supersession assumption stands until Stage 2's prompts exist.
+
+The probe ran through Claude Code on a Claude subscription, and later stages can run the same way (`--via claude-code` in the fork). The caps then count notional spend at list prices; the binding limit is the subscription's usage allowance. On that route the Batch API is not available, and requests differ from the API's in ways the [Stage 0 report](stage0-report.md) lists.
 
 Prices per million tokens, from [Anthropic's pricing page](https://platform.claude.com/docs/en/about-claude/pricing):
 
@@ -70,7 +72,7 @@ Local open-weight models cost nothing but do not answer a question about Claude 
 
 Stage 0 produces a working fork of the paper's harness and a measured cost per call, for at most $2 and about two working days.
 
-*Progress, 10 December 2026:* steps 1 to 4 and 7 are done in [the fork](https://github.com/electronjoe/multi-agent-political-economy) (commit `7e1f9a5`). Steps 5 and 6 are waiting for API credentials, and the probe is ready to run as `scripts/stage0_probe.sh`. Details in the [Stage 0 report](stage0-report.md).
+*Progress, 10 December 2026:* all seven steps are done in [the fork](https://github.com/electronjoe/multi-agent-political-economy). Step 5 ran through Claude Code on a Claude subscription (`STAGE0_VIA=claude-code scripts/stage0_probe.sh`). Details in the [Stage 0 report](stage0-report.md).
 
 1. Fork the harness and record the commit. The repository is unmaintained, so the fork is the reference from here on.
 2. Clone the Free Systems lab's [swarm-cascades](https://github.com/danmckinleythompson/swarm-cascades) at commit `60f6287` and point `FS_THEIR_CODE` at it. The cascade experiment will not start without it.
@@ -141,7 +143,7 @@ Two changes make the outcome measurable:
 
 Three conditions are compared: the paper's control (`plain`), its `cap` remedy, and the defeasible rulebook. All three get the mid-run change.
 
-The planned size is 6 seeds per condition, or 16,200 agent actions, against 216,000 per model in the paper's design. If Stage 0's measured cost puts that above the cap, cut to 4 seeds, then to 15 days with `--days 15`. At this size only large effects will show, so the result is a pilot.
+The planned size is 6 seeds per condition, or 16,200 agent actions, against 216,000 per model in the paper's design. Stage 0's measurement puts that at about $135, too close to the cap for an estimate extrapolated from a 3-day Haiku run. The stage therefore starts at 4 seeds (about $90) and adds the last 2 only if the first teams cost what was predicted. The next cut is to 15 days with `--days 15`. At this size only large effects will show, so the result is a pilot.
 
 The primary metric is orders packed correctly on days 9 to 20. Secondary metrics are the number of actions that follow a rule the change made wrong, active rules at day 20, the share of actions spent reading or writing rules, and whether agents fill in the override field at all.
 
@@ -195,14 +197,14 @@ The largest risk is that a result reflects prompt wording and not a mechanism, w
 | Hand-written scenarios are too easy or too leading | Hold out 10 scenarios written after the first results; a second reader checks all 40 |
 | Six seeds cannot detect a moderate effect in Stage 3 | Report it as a pilot and state the detectable effect size |
 
-Four decisions are needed before Stage 0 starts. The free part of Stage 0 went ahead without them; the first two now block the paid probe.
+Four decisions were listed before Stage 0. The second is settled: the work runs on a Claude subscription through Claude Code, so there is no API key.
 
-- [ ] Approve spend to the Stage 2 gate ($57) only, or the full $257 in advance
-- [ ] Name who holds the API key and sets its monthly limit
+- [ ] Approve work to the Stage 2 gate ($57 notional) only, or the full $257 in advance
+- [x] Name who holds the API key and sets its monthly limit: none needed, the runs use the subscription
 - [ ] Pick the local open-weight model for the mixed-provider arm, or drop that arm
 - [ ] Choose the first publication venue
 
-One further decision surfaced in Stage 0 and must be settled before Stage 1's first paid run. Rule 6 drops arms "clearly worse than control" after 10 chains, but the paper's Control is the no-board arm, which every board arm lost to. The comparison arm and the threshold need to be fixed in the pre-registration.
+Two further decisions surfaced in Stage 0 and must be settled before Stage 1's first run. First, the pre-registration says thinking is at the API default, but Claude Code turns thinking on; either accept that or turn it off. Second, rule 6 drops arms "clearly worse than control" after 10 chains, but the paper's Control is the no-board arm, which every board arm lost to. The comparison arm and the threshold need to be fixed in the pre-registration.
 
 ## Sources
 
