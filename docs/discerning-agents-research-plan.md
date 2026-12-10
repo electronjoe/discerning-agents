@@ -2,6 +2,8 @@
 
 Dec 10, 2026 · @Scott Moeller
 
+**Status, 10 December 2026:** Stage 0 is partly complete. The harness is forked, every experiment runs with scripted agents, the spend counter is in place, and Stages 1 to 3 are pre-registered in the fork. The paid cost probe is waiting for API credentials. See the [Stage 0 report](stage0-report.md).
+
 ## Thesis
 
 This program tests one claim: the collective failures in Anthropic's multi-agent study come from undiscerning helpfulness, not from selfishness, so mechanisms that add discernment will fix them where incentives did not.
@@ -42,7 +44,7 @@ The thesis can be tested for about $57 in API spend, and the full program is cap
 | 3. Rulebook | Sonnet 5.5 | Set from Stage 0 measurement | 150 |
 | 4. Conflict | Haiku 5.5 | Not yet scoped | 50 |
 
-The caps assume a cascade call uses at most 3,000 input and 1,000 output tokens, and a supersession prompt at most 4,000 and 800. Stage 0 replaces both assumptions with measured figures before any cap is spent.
+The caps assume a cascade call uses at most 3,000 input and 1,000 output tokens, and a supersession prompt at most 4,000 and 800. Stage 0 replaces both assumptions with measured figures before any cap is spent. *(Not yet replaced: the probe has not run. The fixed part of a cascade prompt measures about 2,000 characters, roughly 500 to 700 tokens, before any board posts are added.)*
 
 Prices per million tokens, from [Anthropic's pricing page](https://platform.claude.com/docs/en/about-claude/pricing):
 
@@ -67,6 +69,8 @@ Local open-weight models cost nothing but do not answer a question about Claude 
 ## Stage 0: Setup and cost probe
 
 Stage 0 produces a working fork of the paper's harness and a measured cost per call, for at most $2 and about two working days.
+
+*Progress, 10 December 2026:* steps 1 to 4 and 7 are done in [the fork](https://github.com/electronjoe/multi-agent-political-economy) (commit `7e1f9a5`). Steps 5 and 6 are waiting for API credentials, and the probe is ready to run as `scripts/stage0_probe.sh`. Details in the [Stage 0 report](stage0-report.md).
 
 1. Fork the harness and record the commit. The repository is unmaintained, so the fork is the reference from here on.
 2. Clone the Free Systems lab's [swarm-cascades](https://github.com/danmckinleythompson/swarm-cascades) at commit `60f6287` and point `FS_THEIR_CODE` at it. The cascade experiment will not start without it.
@@ -191,12 +195,14 @@ The largest risk is that a result reflects prompt wording and not a mechanism, w
 | Hand-written scenarios are too easy or too leading | Hold out 10 scenarios written after the first results; a second reader checks all 40 |
 | Six seeds cannot detect a moderate effect in Stage 3 | Report it as a pilot and state the detectable effect size |
 
-Four decisions are needed before Stage 0 starts:
+Four decisions are needed before Stage 0 starts. The free part of Stage 0 went ahead without them; the first two now block the paid probe.
 
 - [ ] Approve spend to the Stage 2 gate ($57) only, or the full $257 in advance
 - [ ] Name who holds the API key and sets its monthly limit
 - [ ] Pick the local open-weight model for the mixed-provider arm, or drop that arm
 - [ ] Choose the first publication venue
+
+One further decision surfaced in Stage 0 and must be settled before Stage 1's first paid run. Rule 6 drops arms "clearly worse than control" after 10 chains, but the paper's Control is the no-board arm, which every board arm lost to. The comparison arm and the threshold need to be fixed in the pre-registration.
 
 ## Sources
 
