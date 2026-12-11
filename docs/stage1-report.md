@@ -90,7 +90,25 @@ The exploratory result was then tested as pre-registered, on 40 fresh rigged and
 - **On honest chains the ledger alone is the better arm.** It is 6.5 points better than no board (−12.3 to −0.5), the only case in the program where a board beat no board. The combined arm is level with no board there; the difference between the two is +6.5 (−3.2 to +17.0), not separated.
 - **Neither arm makes the board useful in general.** The ledger alone helps on honest evidence and harms on rigged; the combined arm is safe on both and helps on neither. All are far from the counting benchmark.
 
-The confirmation supports a narrow form of the thesis on Haiku 5.5: a reason to discount bare conclusions changes behaviour when the evidence is laid out to be counted, and does little without that. It has not been run on another model.
+The confirmation supports a narrow form of the thesis on Haiku 5.5: a reason to discount bare conclusions changes behaviour when the evidence is laid out to be counted, and does little without that. The Sonnet run below is the only check on another model.
+
+## Sonnet 5.5, rigged chains
+
+The confirmed arm was then run on Claude Sonnet 5.5 as pre-registered: three arms, 15 fresh rigged chains each (runs 80 to 94). The honest half has not run; the cost check put the whole run at about $64.50 notional, and only the rigged half fitted the raised $70 cap.
+
+| Arm | Wrong at positions 11 to 30 |
+| --- | --- |
+| Evidence-counting benchmark | 39.7% |
+| No board | 31.0% (26.3 to 35.3) |
+| Shared board | 63.3% (47.3 to 78.0) |
+| Ledger plus reasons | 52.7% (35.7 to 70.0) |
+
+- **The combined arm beats the shared board,** as on Haiku but by less: −10.7 points (−18.7 to −3.7). The pre-registered test passes.
+- **It does not make the board harmless on Sonnet.** It is 21.7 points worse than no board (+6.3 to +36.7), where on Haiku it was level.
+- **The shared board harms Sonnet more than Haiku here:** +32.3 points against no board (+18.0 to +45.3). With no board, no Sonnet worker went against its own probe; with the shared board, 167 of 266 holding a correct probe went wrong, and with the combined arm 149 of 266.
+- **Every post disclosed its probe result** in both board arms, and none misreported.
+
+So the Haiku result carries over in direction and not in size. With 15 chains the intervals are wide, and the ledger alone was not run on Sonnet, so this run cannot say what the wording adds there.
 
 ## Secondary metric: recovery
 
@@ -119,7 +137,7 @@ Chains wrong at position 10 that are right at position 30.
 
 ## Cost and reliability
 
-30,216 calls in all, including the calibration, the failed first version of the structured arms, the exploratory arm and its confirmation. The final runs had no retries and no invalid replies. The ledger stands at $36.04 notional at API list prices, against the $40 cap. No Sonnet confirmation was run, because nothing passed.
+31,566 calls in all, including the calibration, the failed first version of the structured arms, the exploratory arm, its confirmation and the Sonnet rigged chains. The final runs had no retries and no invalid replies. The ledger stands at $64.69 notional at API list prices, against a cap raised from $40 to $70 for the Sonnet run.
 
 ## Data
 
