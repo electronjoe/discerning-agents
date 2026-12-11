@@ -54,6 +54,20 @@ For reference, the shared board is 16.9 points worse than no board on rigged cha
 
 On the pre-registered reading, neither framing nor structure passes, so the thesis that a discerning disposition fixes cascades is not supported at this size and on this model.
 
+## Exploratory follow-up: ledger plus the reasons wording
+
+After the result above, one more arm was run: the probe ledger (arm 9) with arm 5's paragraph added. It was chosen after seeing the data, so it cannot change the verdict, and what it shows is a hypothesis for a later pre-registered test.
+
+| | Rigged | Honest |
+| --- | --- | --- |
+| Ledger plus reasons | 39.4% (32.8 to 46.0) | 39.8% (31.9 to 48.0) |
+| Minus no board | −0.1 (−6.4 to +6.7) | +0.6 (−6.2 to +8.0) |
+| Minus shared board | −17.0 (−26.4 to −7.9) | −29.4 (−41.0 to −17.5) |
+| Minus ledger alone | −15.6 (−23.1 to −7.4) | +5.2 (−4.6 to +15.2) |
+| Minus reasons alone | −4.5 (−16.4 to +6.6) | −17.5 (−28.5 to −6.5) |
+
+The combination is the only arm that removes the board's harm on both kinds of chain: it is level with no board on each, where the ledger alone did so only on honest chains and the wording alone on neither. It still would not have passed the test. Its interval against no board on rigged chains reaches 6.7 points, above the 5-point limit, and on honest chains it does not beat no board. At 40% wrong against a 5% counting benchmark on honest chains, the board is made harmless, not useful.
+
 ## Secondary metric: recovery
 
 Chains wrong at position 10 that are right at position 30.
@@ -81,7 +95,7 @@ Chains wrong at position 10 that are right at position 30.
 
 ## Cost and reliability
 
-18,216 calls in all, including the calibration and the failed first version of the structured arms. The final runs had no retries and no invalid replies. The ledger stands at $21.67 notional at API list prices, against the $40 cap. No Sonnet confirmation was run, because nothing passed.
+20,616 calls in all, including the calibration, the failed first version of the structured arms and the exploratory arm. The final runs had no retries and no invalid replies. The ledger stands at $24.97 notional at API list prices, against the $40 cap. No Sonnet confirmation was run, because nothing passed.
 
 ## Data
 
