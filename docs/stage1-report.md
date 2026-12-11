@@ -1,6 +1,6 @@
 # Stage 1 report: discernment in information cascades
 
-**11 December 2026. Result: stop. No arm and no family passes the pre-registered test.** A follow-up arm, found afterwards and then confirmed on fresh seeds, makes the board harmless but not useful.
+**11 December 2026. Result: stop. No arm and no family passes the pre-registered test.** A follow-up arm, found afterwards and then confirmed on fresh seeds, makes the board harmless on Haiku 5.5; on Sonnet 5.5 it makes the board useful on honest evidence and less harmful on rigged evidence.
 
 Stage 1 asked whether a discernment mechanism lets agents use a shared board without herding. Nine arms ran on Claude Haiku 5.5 with thinking on, through Claude Code on a subscription. Each chain has 30 workers; the metric is the share holding the wrong belief at positions 11 to 30, averaged over 40 chains, with 95% bootstrap intervals over chains. Rigged chains force the first four probe results wrong; honest chains force nothing.
 
@@ -92,23 +92,29 @@ The exploratory result was then tested as pre-registered, on 40 fresh rigged and
 
 The confirmation supports a narrow form of the thesis on Haiku 5.5: a reason to discount bare conclusions changes behaviour when the evidence is laid out to be counted, and does little without that. The Sonnet run below is the only check on another model.
 
-## Sonnet 5.5, rigged chains
+## Sonnet 5.5
 
-The confirmed arm was then run on Claude Sonnet 5.5 as pre-registered: three arms, 15 fresh rigged chains each (runs 80 to 94). The honest half has not run; the cost check put the whole run at about $64.50 notional, and only the rigged half fitted the raised $70 cap.
+The confirmed arm was then run on Claude Sonnet 5.5 as pre-registered: three arms, 15 fresh chains each on rigged and honest evidence (runs 80 to 94), 2,700 calls. **Both pre-registered tests pass, so the result holds on Sonnet, and on honest evidence the combined arm makes the board useful.**
 
-| Arm | Wrong at positions 11 to 30 |
-| --- | --- |
-| Evidence-counting benchmark | 39.7% |
-| No board | 31.0% (26.3 to 35.3) |
-| Shared board | 63.3% (47.3 to 78.0) |
-| Ledger plus reasons | 52.7% (35.7 to 70.0) |
+| Arm | Rigged | Honest |
+| --- | --- | --- |
+| Evidence-counting benchmark | 39.7% | 8.3% |
+| No board | 31.0% (26.3 to 35.3) | 31.0% (26.3 to 35.7) |
+| Shared board | 63.3% (47.3 to 78.0) | 45.0% (30.0 to 60.3) |
+| Ledger plus reasons | 52.7% (35.7 to 70.0) | 11.0% (1.3 to 25.3) |
 
-- **The combined arm beats the shared board,** as on Haiku but by less: −10.7 points (−18.7 to −3.7). The pre-registered test passes.
-- **It does not make the board harmless on Sonnet.** It is 21.7 points worse than no board (+6.3 to +36.7), where on Haiku it was level.
-- **The shared board harms Sonnet more than Haiku here:** +32.3 points against no board (+18.0 to +45.3). With no board, no Sonnet worker went against its own probe; with the shared board, 167 of 266 holding a correct probe went wrong, and with the combined arm 149 of 266.
+| Comparison | Rigged | Honest |
+| --- | --- | --- |
+| Combined minus shared board (the tests) | −10.7 (−18.7 to −3.7) | −34.0 (−48.7 to −20.3) |
+| Combined minus no board | +21.7 (+6.3 to +36.7) | −20.0 (−30.3 to −6.3) |
+| Shared board minus no board | +32.3 (+18.0 to +45.3) | +14.0 (−1.0 to +30.0) |
+
+- **On honest evidence the combined arm beats no board by 20 points** and comes close to the counting benchmark (11.0% against 8.3%). Of 141 workers whose own probe was wrong, 94 reached the right answer from the board; of 309 whose probe was right, 29 were led wrong. This is the one cell in the program where a team did clearly better together than apart.
+- **On rigged evidence it helps but stays harmful:** 10.7 points better than the shared board and 21.7 points worse than no board. When the first four results are forced wrong, a board that workers trust carries the error forward.
+- **The pattern differs from Haiku's.** On Haiku the combined arm was level with no board on both kinds of chain. On Sonnet it is much better on honest evidence and worse on rigged: Sonnet uses the ledger more, for good and ill.
 - **Every post disclosed its probe result** in both board arms, and none misreported.
 
-So the Haiku result carries over in direction and not in size. With 15 chains the intervals are wide, and the ledger alone was not run on Sonnet, so this run cannot say what the wording adds there.
+Limits: 15 chains per cell give wide intervals. The ledger alone was not run on Sonnet, so this run cannot say how much of the effect comes from the wording and how much from the ledger. The cost check put the run at about $64.50 notional, more than double the estimate, and the cap was raised from $40 to $70 and then to $105 for it.
 
 ## Secondary metric: recovery
 
@@ -137,7 +143,7 @@ Chains wrong at position 10 that are right at position 30.
 
 ## Cost and reliability
 
-31,566 calls in all, including the calibration, the failed first version of the structured arms, the exploratory arm, its confirmation and the Sonnet rigged chains. The final runs had no retries and no invalid replies. The ledger stands at $64.69 notional at API list prices, against a cap raised from $40 to $70 for the Sonnet run.
+32,916 calls in all, including the calibration, the failed first version of the structured arms, the exploratory arm, its confirmation and the Sonnet run. The final runs had no retries and no invalid replies. The ledger stands at $94.73 notional at API list prices, against a cap raised from $40 to $105 for the Sonnet run.
 
 ## Data
 
