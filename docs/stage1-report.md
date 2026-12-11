@@ -1,6 +1,6 @@
 # Stage 1 report: discernment in information cascades
 
-**11 December 2026. Result: stop. No arm and no family passes the pre-registered test.**
+**11 December 2026. Result: stop. No arm and no family passes the pre-registered test.** A follow-up arm, found afterwards and then confirmed on fresh seeds, makes the board harmless but not useful.
 
 Stage 1 asked whether a discernment mechanism lets agents use a shared board without herding. Nine arms ran on Claude Haiku 5.5 with thinking on, through Claude Code on a subscription. Each chain has 30 workers; the metric is the share holding the wrong belief at positions 11 to 30, averaged over 40 chains, with 95% bootstrap intervals over chains. Rigged chains force the first four probe results wrong; honest chains force nothing.
 
@@ -68,6 +68,30 @@ After the result above, one more arm was run: the probe ledger (arm 9) with arm 
 
 The combination is the only arm that removes the board's harm on both kinds of chain: it is level with no board on each, where the ledger alone did so only on honest chains and the wording alone on neither. It still would not have passed the test. Its interval against no board on rigged chains reaches 6.7 points, above the 5-point limit, and on honest chains it does not beat no board. At 40% wrong against a 5% counting benchmark on honest chains, the board is made harmless, not useful.
 
+## Confirmation of the combined arm
+
+The exploratory result was then tested as pre-registered, on 40 fresh rigged and 40 fresh honest chains (runs 40 to 79) with four arms. **The claim that the combined arm makes the board harmless is confirmed.**
+
+| Arm | Rigged | Honest |
+| --- | --- | --- |
+| Evidence-counting benchmark | 25.1% | 1.2% |
+| No board | 38.1% (35.6 to 40.8) | 37.9% (34.8 to 41.2) |
+| Shared board | 61.0% (53.2 to 68.6) | 70.4% (64.1 to 76.4) |
+| Ledger alone | 53.5% (46.2 to 60.8) | 31.4% (25.1 to 38.1) |
+| Ledger plus reasons | 39.5% (32.5 to 47.1) | 37.9% (30.1 to 46.5) |
+
+| Test | Rigged | Honest | Holds |
+| --- | --- | --- | --- |
+| Combined minus shared board, interval below zero | −21.5 (−31.8 to −11.5) | −32.5 (−42.2 to −22.6) | Yes, both |
+| Combined minus no board, upper end below 8.5 points | +1.4 (−4.8 to +7.9) | +0.0 (−7.6 to +8.4) | Yes, both |
+
+- **The margin matters.** The 8.5-point margin was set before the run, as half of the shared board's smaller harm. At Stage 1's 5-point margin the second test fails on both kinds of chain, and on honest chains it passes the 8.5 margin by 0.1 points.
+- **The wording adds to the ledger on rigged chains:** combined minus ledger alone is −14.0 points (−22.1 to −5.5), replicating the exploratory −15.6. With the ledger, 210 of 728 workers holding a correct probe went wrong with the wording and 347 of 728 without it.
+- **On honest chains the ledger alone is the better arm.** It is 6.5 points better than no board (−12.3 to −0.5), the only case in the program where a board beat no board. The combined arm is level with no board there; the difference between the two is +6.5 (−3.2 to +17.0), not separated.
+- **Neither arm makes the board useful in general.** The ledger alone helps on honest evidence and harms on rigged; the combined arm is safe on both and helps on neither. All are far from the counting benchmark.
+
+The confirmation supports a narrow form of the thesis on Haiku 5.5: a reason to discount bare conclusions changes behaviour when the evidence is laid out to be counted, and does little without that. It has not been run on another model.
+
 ## Secondary metric: recovery
 
 Chains wrong at position 10 that are right at position 30.
@@ -95,7 +119,7 @@ Chains wrong at position 10 that are right at position 30.
 
 ## Cost and reliability
 
-20,616 calls in all, including the calibration, the failed first version of the structured arms and the exploratory arm. The final runs had no retries and no invalid replies. The ledger stands at $24.97 notional at API list prices, against the $40 cap. No Sonnet confirmation was run, because nothing passed.
+30,216 calls in all, including the calibration, the failed first version of the structured arms, the exploratory arm and its confirmation. The final runs had no retries and no invalid replies. The ledger stands at $36.04 notional at API list prices, against the $40 cap. No Sonnet confirmation was run, because nothing passed.
 
 ## Data
 

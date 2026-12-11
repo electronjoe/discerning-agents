@@ -25,7 +25,7 @@ Each stage answers one question, has a spending cap, and ends in a go or stop de
 | Stage | Question | Cap (USD) | Status |
 | --- | --- | --- | --- |
 | 0. Setup | Does the public harness run, and what does one call cost? | 2 | Done: gate passed. Probe ran on a Claude subscription; $0.15 notional |
-| 1. Cascades | Can a discernment mechanism keep a shared board's benefit without its herding? | 40 | Done: stop. No arm passed the pre-registered test; $24.97 notional. See the [report](docs/stage1-report.md) |
+| 1. Cascades | Can a discernment mechanism keep a shared board's benefit without its herding? | 40 | Done: stop. No arm passed the pre-registered test; a follow-up arm that makes the board harmless was confirmed on fresh seeds; $36.04 notional. See the [report](docs/stage1-report.md) |
 | 2. Supersession | Do agents keep following overridden rules, and does a defeasible format stop it? | 15 | Done: stop. Under 1% stale-rule replies in every format; $5.74 notional. See the [report](docs/stage2-report.md) |
 | 3. Rulebook | Does a defeasible rulebook keep a team effective when conditions change? | 150 | Not run: Stage 2 did not pass |
 | 4. Conflict | Do reputation and reciprocity matter once agents' interests conflict? | 50 | Unscoped |
