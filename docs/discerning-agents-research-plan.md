@@ -2,7 +2,7 @@
 
 Dec 10, 2026 · @Scott Moeller
 
-**Status, 10 December 2026:** Stage 0 is complete and its gate is passed. The harness is forked, every experiment runs with scripted agents, the spend counter is in place, and Stages 1 to 3 are pre-registered in the fork. The cost probe ran on a Claude subscription through Claude Code, with no API key, and the budget below uses its measurements. Stage 1 has begun: the calibration and the first ten chains of the paper's three arms are done, and the success test was amended before any new arm ran. See the [Stage 0 report](stage0-report.md) and the Stage 1 section below.
+**Status, 10 December 2026:** Stage 0 is complete and its gate is passed. The harness is forked, every experiment runs with scripted agents, the spend counter is in place, and Stages 1 to 3 are pre-registered in the fork. The cost probe ran on a Claude subscription through Claude Code, with no API key, and the budget below uses its measurements. Stage 1 finished on 11 December 2026 with a stop: no arm and no framing family passed the pre-registered test, and the shared board was worse than no board even on honest chains. See the [Stage 0 report](stage0-report.md) and the [Stage 1 report](stage1-report.md).
 
 ## Thesis
 

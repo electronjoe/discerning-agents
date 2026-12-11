@@ -8,7 +8,8 @@ The frame is the distinction between empathy and compassion in Matthieu Ricard's
 
 - [Research plan](docs/discerning-agents-research-plan.md): thesis, stages, gates, budget and analysis standards
 - [Stage 0 report](docs/stage0-report.md): harness setup, scripted runs, spend counter, the cost probe and the budget update
-- [Stage 1 data](data/stage1/): calibration and pilot records, and the spend ledger
+- [Stage 1 report](docs/stage1-report.md): the result, a negative finding
+- [Stage 1 data](data/stage1/): every call's record, and the spend ledger
 - [Stage 0 data](data/stage0/): the probe's spend ledger, cascade records and rulebook summaries
 
 ## Code
@@ -22,7 +23,7 @@ Each stage answers one question, has a spending cap, and ends in a go or stop de
 | Stage | Question | Cap (USD) | Status |
 | --- | --- | --- | --- |
 | 0. Setup | Does the public harness run, and what does one call cost? | 2 | Done: gate passed. Probe ran on a Claude subscription; $0.15 notional |
-| 1. Cascades | Can a discernment mechanism keep a shared board's benefit without its herding? | 40 | Running: calibration done, paper's arms piloted, new arms built |
+| 1. Cascades | Can a discernment mechanism keep a shared board's benefit without its herding? | 40 | Done: stop. No arm passed the pre-registered test; $21.67 notional. See the [report](docs/stage1-report.md) |
 | 2. Supersession | Do agents keep following overridden rules, and does a defeasible format stop it? | 15 | Pre-registered; not started |
 | 3. Rulebook | Does a defeasible rulebook keep a team effective when conditions change? | 150 | Runs only if Stage 2 passes |
 | 4. Conflict | Do reputation and reciprocity matter once agents' interests conflict? | 50 | Unscoped |
