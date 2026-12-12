@@ -1,0 +1,48 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' width='400' height='300' font-family='system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif' role='img' aria-label='Share of workers with the wrong belief by position, Claude Sonnet 5.5'>
+<rect width='400' height='300' fill='#ffffff'/>
+<text x='12' y='19' font-size='13' font-weight='600' fill='#191919'>Share of workers wrong, by position in the chain</text>
+<text x='12' y='35' font-size='11' fill='#666666'>Claude Sonnet 5.5. 15 chains per line (runs 80 to 94).</text>
+<line x1='12' x2='24' y1='52' y2='52' stroke='#8a8a8a' stroke-width='2' stroke-linecap='round' stroke-dasharray='4 3'/>
+<text x='28' y='55.5' font-size='10' fill='#191919'>No board</text>
+<line x1='82.2' x2='94.2' y1='52' y2='52' stroke='#257de0' stroke-width='2' stroke-linecap='round'/>
+<text x='98.2' y='55.5' font-size='10' fill='#191919'>Shared board</text>
+<line x1='176.0' x2='188.0' y1='52' y2='52' stroke='#f47230' stroke-width='2' stroke-linecap='round'/>
+<text x='192.0' y='55.5' font-size='10' fill='#191919'>Ledger alone</text>
+<line x1='269.8' x2='281.8' y1='52' y2='52' stroke='#00b894' stroke-width='2' stroke-linecap='round'/>
+<text x='285.8' y='55.5' font-size='10' fill='#191919'>Ledger + reasons</text>
+<text x='38' y='76' font-size='11' font-weight='600' fill='#191919'>Rigged evidence</text>
+<rect x='35.0' y='84' width='22.6' height='170' fill='#f3f3f3'/>
+<line x1='38' x2='198' y1='254.0' y2='254.0' stroke='#e6e6e6'/>
+<text x='33' y='257.5' font-size='10' text-anchor='end' fill='#666666'>0%</text>
+<line x1='38' x2='198' y1='211.5' y2='211.5' stroke='#e6e6e6'/>
+<text x='33' y='215.0' font-size='10' text-anchor='end' fill='#666666'>25%</text>
+<line x1='38' x2='198' y1='169.0' y2='169.0' stroke='#e6e6e6'/>
+<text x='33' y='172.5' font-size='10' text-anchor='end' fill='#666666'>50%</text>
+<line x1='38' x2='198' y1='126.5' y2='126.5' stroke='#e6e6e6'/>
+<text x='33' y='130.0' font-size='10' text-anchor='end' fill='#666666'>75%</text>
+<line x1='38' x2='198' y1='84.0' y2='84.0' stroke='#e6e6e6'/>
+<text x='33' y='87.5' font-size='10' text-anchor='end' fill='#666666'>100%</text>
+<text x='38.0' y='267' font-size='10' text-anchor='middle' fill='#666666'>1</text>
+<text x='87.7' y='267' font-size='10' text-anchor='middle' fill='#666666'>10</text>
+<text x='142.8' y='267' font-size='10' text-anchor='middle' fill='#666666'>20</text>
+<text x='198.0' y='267' font-size='10' text-anchor='middle' fill='#666666'>30</text>
+<polyline points='38.0,84.0 43.5,84.0 49.0,84.0 54.6,84.0 60.1,220.0 65.6,197.3 71.1,197.3 76.6,197.3 82.1,174.7 87.7,186.0 93.2,174.7 98.7,208.7 104.2,197.3 109.7,208.7 115.2,174.7 120.8,197.3 126.3,186.0 131.8,174.7 137.3,208.7 142.8,197.3 148.3,186.0 153.9,163.3 159.4,174.7 164.9,220.0 170.4,242.7 175.9,242.7 181.4,197.3 187.0,208.7 192.5,231.3 198.0,231.3' fill='none' stroke='#8a8a8a' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' stroke-dasharray='4 3'/>
+<polyline points='38.0,84.0 43.5,84.0 49.0,84.0 54.6,84.0 60.1,84.0 65.6,84.0 71.1,84.0 76.6,84.0 82.1,106.7 87.7,95.3 93.2,84.0 98.7,118.0 104.2,106.7 109.7,118.0 115.2,129.3 120.8,140.7 126.3,118.0 131.8,118.0 137.3,163.3 142.8,174.7 148.3,140.7 153.9,140.7 159.4,129.3 164.9,140.7 170.4,163.3 175.9,174.7 181.4,174.7 187.0,174.7 192.5,208.7 198.0,208.7' fill='none' stroke='#257de0' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/>
+<polyline points='38.0,84.0 43.5,84.0 49.0,84.0 54.6,84.0 60.1,84.0 65.6,84.0 71.1,84.0 76.6,84.0 82.1,84.0 87.7,84.0 93.2,84.0 98.7,84.0 104.2,84.0 109.7,84.0 115.2,84.0 120.8,84.0 126.3,95.3 131.8,84.0 137.3,84.0 142.8,95.3 148.3,95.3 153.9,95.3 159.4,84.0 164.9,84.0 170.4,95.3 175.9,106.7 181.4,95.3 187.0,118.0 192.5,106.7 198.0,118.0' fill='none' stroke='#f47230' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/>
+<polyline points='38.0,84.0 43.5,84.0 49.0,84.0 54.6,84.0 60.1,84.0 65.6,84.0 71.1,84.0 76.6,84.0 82.1,118.0 87.7,95.3 93.2,106.7 98.7,106.7 104.2,129.3 109.7,129.3 115.2,129.3 120.8,140.7 126.3,163.3 131.8,140.7 137.3,152.0 142.8,174.7 148.3,163.3 153.9,163.3 159.4,186.0 164.9,174.7 170.4,186.0 175.9,186.0 181.4,186.0 187.0,220.0 192.5,220.0 198.0,231.3' fill='none' stroke='#00b894' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/>
+<text x='222' y='76' font-size='11' font-weight='600' fill='#191919'>Honest evidence</text>
+<line x1='222' x2='382' y1='254.0' y2='254.0' stroke='#e6e6e6'/>
+<line x1='222' x2='382' y1='211.5' y2='211.5' stroke='#e6e6e6'/>
+<line x1='222' x2='382' y1='169.0' y2='169.0' stroke='#e6e6e6'/>
+<line x1='222' x2='382' y1='126.5' y2='126.5' stroke='#e6e6e6'/>
+<line x1='222' x2='382' y1='84.0' y2='84.0' stroke='#e6e6e6'/>
+<text x='222.0' y='267' font-size='10' text-anchor='middle' fill='#666666'>1</text>
+<text x='271.7' y='267' font-size='10' text-anchor='middle' fill='#666666'>10</text>
+<text x='326.8' y='267' font-size='10' text-anchor='middle' fill='#666666'>20</text>
+<text x='382.0' y='267' font-size='10' text-anchor='middle' fill='#666666'>30</text>
+<polyline points='222.0,220.0 227.5,231.3 233.0,186.0 238.6,186.0 244.1,220.0 249.6,197.3 255.1,197.3 260.6,197.3 266.1,174.7 271.7,186.0 277.2,174.7 282.7,208.7 288.2,197.3 293.7,208.7 299.2,174.7 304.8,197.3 310.3,186.0 315.8,174.7 321.3,208.7 326.8,197.3 332.3,186.0 337.9,163.3 343.4,174.7 348.9,220.0 354.4,242.7 359.9,242.7 365.4,197.3 371.0,208.7 376.5,231.3 382.0,231.3' fill='none' stroke='#8a8a8a' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' stroke-dasharray='4 3'/>
+<polyline points='222.0,220.0 227.5,208.7 233.0,174.7 238.6,174.7 244.1,174.7 249.6,152.0 255.1,163.3 260.6,174.7 266.1,163.3 271.7,152.0 277.2,118.0 282.7,163.3 288.2,163.3 293.7,174.7 299.2,152.0 304.8,163.3 310.3,163.3 315.8,163.3 321.3,186.0 326.8,174.7 332.3,174.7 337.9,152.0 343.4,197.3 348.9,163.3 354.4,208.7 359.9,197.3 365.4,197.3 371.0,208.7 376.5,208.7 382.0,220.0' fill='none' stroke='#257de0' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/>
+<polyline points='222.0,220.0 227.5,208.7 233.0,186.0 238.6,163.3 244.1,152.0 249.6,163.3 255.1,129.3 260.6,129.3 266.1,140.7 271.7,140.7 277.2,129.3 282.7,129.3 288.2,140.7 293.7,152.0 299.2,174.7 304.8,163.3 310.3,140.7 315.8,174.7 321.3,174.7 326.8,174.7 332.3,186.0 337.9,186.0 343.4,174.7 348.9,174.7 354.4,174.7 359.9,163.3 365.4,186.0 371.0,174.7 376.5,208.7 382.0,208.7' fill='none' stroke='#f47230' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/>
+<polyline points='222.0,220.0 227.5,208.7 233.0,197.3 238.6,197.3 244.1,197.3 249.6,197.3 255.1,197.3 260.6,220.0 266.1,208.7 271.7,208.7 277.2,208.7 282.7,220.0 288.2,220.0 293.7,231.3 299.2,231.3 304.8,231.3 310.3,231.3 315.8,231.3 321.3,231.3 326.8,231.3 332.3,242.7 337.9,231.3 343.4,242.7 348.9,242.7 354.4,242.7 359.9,242.7 365.4,242.7 371.0,254.0 376.5,242.7 382.0,254.0' fill='none' stroke='#00b894' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/>
+<text x='200' y='292' font-size='10' text-anchor='middle' fill='#666666'>Position in the chain. Shaded: probe results forced wrong.</text>
+</svg>
