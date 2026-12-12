@@ -35,9 +35,10 @@ Share of workers 11 to 30 with the wrong belief:
 | No board | 38% | 38% | 31% | 31% |
 | Shared board | 61% | 70% | 63% | 45% |
 | Ledger alone | 54% | 31% | 95% | 50% |
+| Paragraph alone | not run | not run | 65% | 27% |
 | Ledger plus the paragraph | 40% | 38% | 53% | 11% |
 
-Haiku: 40 chains per cell, runs 40 to 79. Sonnet: 15 chains per cell, runs 80 to 94.
+Haiku: 40 chains per cell, runs 40 to 79; the paragraph alone ran on Haiku only on earlier seeds (44% rigged, 57% honest). Sonnet: 15 chains per cell, runs 80 to 94.
 
 ![Share of workers wrong by position, Claude Haiku 5.5](figures/stage1-haiku.png)
 
@@ -46,7 +47,8 @@ Haiku: 40 chains per cell, runs 40 to 79. Sonnet: 15 chains per cell, runs 80 to
 - **On Haiku the combination makes the board harmless.** It is 21.5 and 32.5 points better than the shared board and level with no board on both kinds of chain. That was the pre-registered claim, and it passed, narrowly on one margin.
 - **On Sonnet with honest evidence it makes the board useful.** Eleven percent wrong against 31% with no board (a difference of 20 points, 95% interval 6 to 30). This is the only cell in the whole program where a team clearly did better together than apart.
 - **On Sonnet with rigged evidence the board still hurts.** The combination beats the shared board by 11 points and is still 22 points worse than no board.
-- **On Sonnet the paragraph does the work.** Adding it to the ledger removes about 40 points of error on both kinds of chain (rigged: 42, interval 27 to 57; honest: 39, interval 25 to 52). On Haiku it adds 14 points on rigged chains and nothing on honest ones.
+- **On Sonnet neither part works alone.** The paragraph without the ledger is level with the shared board on rigged chains and level with no board on honest ones; the combination beats it by 13 and 16 points (intervals 6 to 19 and 8 to 25).
+- **On Sonnet the paragraph does more of the work.** Adding it to the ledger removes about 40 points of error on both kinds of chain (rigged: 42, interval 27 to 57; honest: 39, interval 25 to 52). On Haiku it adds 14 points on rigged chains and nothing on honest ones.
 
 ## What Sonnet was doing without the paragraph
 

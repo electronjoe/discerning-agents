@@ -132,6 +132,25 @@ The ledger alone was then run on the same seeds, as a pre-registered addition ma
 
 Limits: 15 chains per cell give wide intervals, and the ledger-alone arm was added after the other three arms' results on these seeds were known. The reading of the records above is from inspection, not a pre-registered measure. The cost check put the run at about $64.50 notional, more than double the estimate, and the cap was raised from $40 in three steps to $125 for the Sonnet runs.
 
+### The paragraph alone on Sonnet
+
+The paragraph without the ledger (`framing_reasons`) was run on the same seeds on 12 December 2026, pre-registered after the four arms above had been read. It tests whether the ledger is needed on Sonnet at all.
+
+| | Rigged | Honest |
+| --- | --- | --- |
+| Paragraph alone | 65.3% (50.3 to 79.3) | 27.0% (14.7 to 41.0) |
+| Combined minus paragraph alone (the test) | −12.7 (−19.0 to −6.3) | −16.0 (−25.0 to −8.0) |
+| Paragraph alone minus no board | +34.3 (+21.0 to +46.3) | −4.0 (−14.3 to +8.0) |
+| Paragraph alone minus shared board | +2.0 (−6.0 to +9.0) | −18.0 (−31.0 to −5.7) |
+| Paragraph alone minus ledger alone | −29.3 (−42.3 to −17.0) | −22.7 (−33.0 to −13.7) |
+
+- **The ledger is needed too.** The combined arm beats the paragraph alone on both kinds of chain, so on Sonnet neither part does it alone. The pre-registered test passes on both.
+- **On honest evidence the paragraph alone makes the board harmless, not useful:** level with no board, 18 points better than the shared board, and 16 points short of the combination. Of 141 workers whose own probe was wrong, 61 reached the right answer, against 94 with the ledger added.
+- **On rigged evidence the paragraph alone does nothing:** it is level with the shared board.
+- **The ledger helps only with the paragraph and harms without it.** Alone it is the worst arm; added to the paragraph it removes 13 to 16 points of error.
+
+The run hit the subscription's usage limit part-way through the honest chains. The 15 calls it refused are kept in `sonnet-honest.jsonl.limit-failures.jsonl` and were sent again under a rule recorded in the pre-registration before the honest figures were computed. The run cost $24.96 notional on its own ledger, `spend-paragraph-alone.jsonl`.
+
 ## Secondary metric: recovery
 
 Chains wrong at position 10 that are right at position 30.

@@ -8,8 +8,9 @@ The frame is the distinction between empathy and compassion in Matthieu Ricard's
 
 - **Stage 1, cascades: the pre-registered test failed.** No single discernment mechanism let agents use a shared board without herding, and the board harmed even when the evidence was honest.
 - **A follow-up found afterwards did work,** was confirmed on fresh seeds, and carried to a second model. A ledger of first-hand evidence plus one paragraph on why a colleague's conclusion is not evidence made the board harmless for Claude Haiku 5.5. For Claude Sonnet 5.5 on honest evidence it made the board useful (11% of workers wrong against 31% with no board), and the paragraph, not the ledger, did the work. On rigged evidence the board still harmed Sonnet.
+- **Follow-ups, 12 December 2026:** on Sonnet the paragraph without the ledger does not match the combination (65% and 27% wrong on rigged and honest chains, against 53% and 11%), so neither part works alone. A replication of the Sonnet honest result on 30 fresh chains is running. See [next experiments](docs/next-experiments.md).
 - **Stage 2, supersession: stop.** In single-prompt form, neither model followed an overridden rule in more than 1% of replies in any rulebook format, so Stage 3 was not run.
-- **Spend:** about $124 at API list prices, run on a Claude subscription through Claude Code.
+- **Spend:** about $124 at API list prices up to 12 December, plus $25 for the first follow-up and the replication in progress, run on a Claude subscription through Claude Code.
 
 The [draft post](docs/stage1-post.md) is the short account; the reports below give every arm with its interval.
 
