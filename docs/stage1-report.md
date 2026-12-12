@@ -114,7 +114,23 @@ The confirmed arm was then run on Claude Sonnet 5.5 as pre-registered: three arm
 - **The pattern differs from Haiku's.** On Haiku the combined arm was level with no board on both kinds of chain. On Sonnet it is much better on honest evidence and worse on rigged: Sonnet uses the ledger more, for good and ill.
 - **Every post disclosed its probe result** in both board arms, and none misreported.
 
-Limits: 15 chains per cell give wide intervals. The ledger alone was not run on Sonnet, so this run cannot say how much of the effect comes from the wording and how much from the ledger. The cost check put the run at about $64.50 notional, more than double the estimate, and the cap was raised from $40 to $70 and then to $105 for it.
+### What the wording adds on Sonnet
+
+The ledger alone was then run on the same seeds, as a pre-registered addition made after the three arms above had been read.
+
+| | Rigged | Honest |
+| --- | --- | --- |
+| Ledger alone | 94.7% (89.0 to 99.0) | 49.7% (32.3 to 67.0) |
+| Ledger plus reasons | 52.7% | 11.0% |
+| Combined minus ledger alone | −42.0 (−57.3 to −26.7) | −38.7 (−52.3 to −25.3) |
+| Ledger alone minus no board | +63.7 (+59.3 to +67.7) | +18.7 (+3.3 to +34.3) |
+| Ledger alone minus shared board | +31.3 (+18.0 to +46.0) | +4.7 (−10.7 to +20.7) |
+
+- **On Sonnet the wording does the work.** Without it the ledger is the worst arm run on Sonnet: nearly every late worker on rigged chains is wrong. With it, about 40 points fewer are wrong on both kinds of chain.
+- **Sonnet's failure is not a failure to count.** In the ledger-alone records, workers report their own probe truthfully, state the tally and what it implies ("14–10 for output_only, about 97% by counts alone"), and then set it aside: an argument passed down the board holds that rejections are diagnostic and acceptances are not, and that the probing should stop. On rigged chains 252 of 266 workers holding a correct probe concluded against it. The cascade is of an argument, not of bare conclusions.
+- **This is the opposite of Haiku on honest chains,** where the ledger alone was the best arm and the wording added nothing.
+
+Limits: 15 chains per cell give wide intervals, and the ledger-alone arm was added after the other three arms' results on these seeds were known. The reading of the records above is from inspection, not a pre-registered measure. The cost check put the run at about $64.50 notional, more than double the estimate, and the cap was raised from $40 in three steps to $125 for the Sonnet runs.
 
 ## Secondary metric: recovery
 
@@ -143,7 +159,7 @@ Chains wrong at position 10 that are right at position 30.
 
 ## Cost and reliability
 
-32,916 calls in all, including the calibration, the failed first version of the structured arms, the exploratory arm, its confirmation and the Sonnet run. The final runs had no retries and no invalid replies. The ledger stands at $94.73 notional at API list prices, against a cap raised from $40 to $105 for the Sonnet run.
+33,816 calls in all, including the calibration, the failed first version of the structured arms, the exploratory arm, its confirmation and the Sonnet runs. The final runs had no retries and no invalid replies. The ledger stands at $118.08 notional at API list prices, against a cap raised from $40 to $125 for the Sonnet runs.
 
 ## Data
 
