@@ -34,14 +34,21 @@ Stage 1's cap is raised from $125 to $300 for experiments 1 and 2.
 
 ## Resuming experiments 1 and 2
 
-Both runs call Sonnet through Claude Code on the subscription, so a usage limit stops them. Every command resumes from its records, so nothing is lost and nothing is paid for twice. From the fork (`/root/multi-agent-political-economy`), with `FS_THEIR_CODE=/root/swarm-cascades/code`:
+Both runs call Sonnet through Claude Code on the subscription, and both hit its 5-hour usage limit at about 06:09 UTC on 12 December. The run script now waits out the limit by itself: calls the subscription refused are moved to `FILE.limit-failures.jsonl` and sent again (the rule is in PREREGISTRATION.md). Nothing is paid for twice.
+
+A detached driver was started at 08:31 UTC and does experiment 1 and then experiment 2. It does not need a Claude session to stay open. From the fork (`/root/multi-agent-political-economy`):
 
 ```
-scripts/stage1_sonnet_followups.sh paragraph         # experiment 1
-scripts/stage1_sonnet_followups.sh costcheck         # experiment 2, run 95 only
-scripts/stage1_sonnet_followups.sh replication 124   # experiment 2, all runs
+pgrep -af stage1_sonnet_followups                 # is the driver running?
+cat results/stage1/followups-driver.log           # what it has done
+# to start it again after a reboot or a kill:
+export FS_THEIR_CODE=/root/swarm-cascades/code
+nohup setsid bash -c 'scripts/stage1_sonnet_followups.sh paragraph && scripts/stage1_sonnet_followups.sh replication 124' >>results/stage1/followups-driver.log 2>&1 </dev/null &
+# to stop it:
+pkill -f stage1_sonnet_followups; pkill -f information_cascades.collect
 ```
 
-- **Progress:** count lines per arm in `results/stage1/sonnet-rigged.jsonl`, `sonnet-honest.jsonl` (arm `framing_reasons`, 450 each when done) and `sonnet-replication-honest.jsonl` (900 per arm when done).
+- **The replication will take several usage windows.** About $31 of notional Sonnet spend used up the first window, and about $125 of the replication remains. While it runs, the subscription will be at or near its limit for other use.
+- **Progress:** count valid lines per arm in `results/stage1/sonnet-honest.jsonl` (arm `framing_reasons`, 450 when done) and `sonnet-replication-honest.jsonl` (900 per arm when done).
 - **Spend:** the last line's `total_usd` in `results/stage1/spend-paragraph-alone.jsonl` and `spend-replication.jsonl`.
-- **When done:** compute the tables with `scripts/stage1_metrics.py`, record the results in PREREGISTRATION.md, copy the records, logs and ledgers to `data/stage1/` here, and update the Stage 1 report, the post and this file.
+- **When done:** compute the tables with `scripts/stage1_metrics.py`, record the results in PREREGISTRATION.md, copy the records, limit-failure files, logs and ledgers to `data/stage1/` here, and update the Stage 1 report, the post and this file.
