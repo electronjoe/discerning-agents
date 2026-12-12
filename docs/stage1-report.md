@@ -144,12 +144,41 @@ The paragraph without the ledger (`framing_reasons`) was run on the same seeds o
 | Paragraph alone minus shared board | +2.0 (−6.0 to +9.0) | −18.0 (−31.0 to −5.7) |
 | Paragraph alone minus ledger alone | −29.3 (−42.3 to −17.0) | −22.7 (−33.0 to −13.7) |
 
-- **The ledger is needed too.** The combined arm beats the paragraph alone on both kinds of chain, so on Sonnet neither part does it alone. The pre-registered test passes on both.
+- **On these seeds the ledger adds to the paragraph.** The combined arm beats the paragraph alone on both kinds of chain, and the pre-registered test passes on both. The replication below does not bear this out on honest evidence.
 - **On honest evidence the paragraph alone makes the board harmless, not useful:** level with no board, 18 points better than the shared board, and 16 points short of the combination. Of 141 workers whose own probe was wrong, 61 reached the right answer, against 94 with the ledger added.
 - **On rigged evidence the paragraph alone does nothing:** it is level with the shared board.
 - **The ledger helps only with the paragraph and harms without it.** Alone it is the worst arm; added to the paragraph it removes 13 to 16 points of error.
 
 The run hit the subscription's usage limit part-way through the honest chains. The 15 calls it refused are kept in `sonnet-honest.jsonl.limit-failures.jsonl` and were sent again under a rule recorded in the pre-registration before the honest figures were computed. The run cost $24.96 notional on its own ledger, `spend-paragraph-alone.jsonl`.
+
+### Replication of the honest cell on fresh seeds
+
+The honest-evidence result was then rerun on 30 fresh chains (runs 95 to 124) with five arms, all named in the pre-registration before any ran. **The primary test passes: the combined arm beats no board. One secondary test fails: the ledger does not add to the paragraph.**
+
+| Arm | Honest, runs 95 to 124 | Minus no board |
+| --- | --- | --- |
+| Evidence-counting benchmark | 5.0% | |
+| No board | 33.2% (29.3 to 37.0) | |
+| Shared board | 24.3% (14.8 to 35.2) | −8.8 (−17.3 to +0.8) |
+| Ledger alone | 29.7% (20.2 to 40.5) | −3.5 (−13.5 to +7.2) |
+| Paragraph alone | 13.8% (6.0 to 23.0) | −19.3 (−26.7 to −10.7) |
+| Ledger plus paragraph | 18.7% (10.2 to 28.7) | −14.5 (−22.0 to −5.7) |
+
+| Test | Difference | Holds |
+| --- | --- | --- |
+| Primary: combined minus no board | −14.5 (−22.0 to −5.7) | Yes |
+| Combined minus shared board | −5.7 (−10.5 to −1.3) | Yes |
+| Combined minus ledger alone | −11.0 (−17.5 to −5.2) | Yes |
+| Combined minus paragraph alone | +4.8 (+0.7 to +8.5) | No: the paragraph alone is better |
+
+- **The useful-board result replicates.** With the paragraph, with or without the ledger, Sonnet teams on honest evidence do 14 to 19 points better than workers alone.
+- **The ledger's contribution does not replicate.** On runs 80 to 94 the combination beat the paragraph alone by 16 points; here the paragraph alone is ahead by 5. The two seed sets disagree in sign, each with an interval clear of zero, so on honest evidence the ledger cannot be said to add anything. On rigged evidence its 13-point contribution rests on 15 chains and has not been rerun.
+- **The shared board does not harm here.** It is 9 points better than no board, not separated, where on runs 80 to 94 it was 14 points worse, also not separated. For Sonnet on honest evidence the board's harm is not established.
+- **Seed sets differ by more than their intervals suggest.** The shared board went from 45% to 24% wrong and the ledger alone from 50% to 30% between the two sets. Cells of 15 chains should be read with that in mind, including every rigged figure for Sonnet.
+- **The paragraph is the consistent part.** Both arms that carry it beat both arms that do not, on both seed sets.
+- **One unexplained difference:** with no board, 42 of 648 workers holding a correct probe concluded against it; on runs 80 to 94 none of 309 did.
+
+The run met the subscription's usage limit nine times. The 1,514 calls it refused are kept in `sonnet-replication-honest.jsonl.limit-failures.jsonl.gz` and were sent again under the rule in the pre-registration, which was recorded before any figure of this run was computed. A board chain interrupted this way went on from the same position with the same board. The run cost $106.99 notional on its own ledger, taking Stage 1 to $250.03 against a cap of $300.
 
 ## Secondary metric: recovery
 

@@ -8,9 +8,9 @@ The frame is the distinction between empathy and compassion in Matthieu Ricard's
 
 - **Stage 1, cascades: the pre-registered test failed.** No single discernment mechanism let agents use a shared board without herding, and the board harmed even when the evidence was honest.
 - **A follow-up found afterwards did work,** was confirmed on fresh seeds, and carried to a second model. A ledger of first-hand evidence plus one paragraph on why a colleague's conclusion is not evidence made the board harmless for Claude Haiku 5.5. For Claude Sonnet 5.5 on honest evidence it made the board useful (11% of workers wrong against 31% with no board), and the paragraph, not the ledger, did the work. On rigged evidence the board still harmed Sonnet.
-- **Follow-ups, 12 December 2026:** on Sonnet the paragraph without the ledger does not match the combination (65% and 27% wrong on rigged and honest chains, against 53% and 11%), so neither part works alone. A replication of the Sonnet honest result on 30 fresh chains is running. See [next experiments](docs/next-experiments.md).
+- **Follow-ups, 12 December 2026:** a replication on 30 fresh honest chains confirmed that the combined arm makes the board useful for Sonnet (19% wrong against 33% with no board). It did not confirm that the ledger adds to the paragraph: the paragraph alone left 14% wrong there, though on the first 15 chains it left 27% against the combination's 11%. The paragraph is the consistent part. See [next experiments](docs/next-experiments.md).
 - **Stage 2, supersession: stop.** In single-prompt form, neither model followed an overridden rule in more than 1% of replies in any rulebook format, so Stage 3 was not run.
-- **Spend:** about $124 at API list prices up to 12 December, plus $25 for the first follow-up and the replication in progress, run on a Claude subscription through Claude Code.
+- **Spend:** about $256 at API list prices, run on a Claude subscription through Claude Code.
 
 The [draft post](docs/stage1-post.md) is the short account; the reports below give every arm with its interval.
 
@@ -44,15 +44,15 @@ Each stage answers one question, has a spending cap, and ends in a go or stop de
 | Stage | Question | Cap (USD) | Notional spend (USD) | Status |
 | --- | --- | --- | --- | --- |
 | 0. Setup | Does the public harness run, and what does one call cost? | 2 | 0.15 | Done: gate passed |
-| 1. Cascades | Can a discernment mechanism keep a shared board's benefit without its herding? | 40, raised to 125 for the Sonnet runs | 118.08 | Done: stop on the pre-registered test. A follow-up arm was confirmed on fresh seeds and on Sonnet. See the [report](docs/stage1-report.md) |
+| 1. Cascades | Can a discernment mechanism keep a shared board's benefit without its herding? | 40, raised to 125 for the Sonnet runs and 300 for the follow-ups | 250.03 | Done: stop on the pre-registered test. A follow-up arm was confirmed on fresh seeds and on Sonnet. See the [report](docs/stage1-report.md) |
 | 2. Supersession | Do agents keep following overridden rules, and does a defeasible format stop it? | 15 | 5.74 | Done: stop. Under 1% stale-rule replies in every format. See the [report](docs/stage2-report.md) |
 | 3. Rulebook | Does a defeasible rulebook keep a team effective when conditions change? | 150 | 0 | Not run: Stage 2 did not pass |
 | 4. Conflict | Do reputation and reciprocity matter once agents' interests conflict? | 50 | 0 | Unscoped |
 
-Stages 1 and 2 carry the thesis. They were planned at about $57 and came to $123.82 notional, because the Stage 1 follow-up, its confirmation and the Sonnet runs were added; the program's total so far is $123.97.
+Stages 1 and 2 carry the thesis. They were planned at about $57 and came to $255.77 notional, because the Stage 1 follow-up, its confirmation, the Sonnet runs and the two follow-ups of 12 December were added; the program's total so far is $255.92.
 
 ## Decisions outstanding
 
 - Choose the first publication venue for the [draft post](docs/stage1-post.md)
 - Check the 40 Stage 2 scenarios by hand; they were drafted by a model
-- Whether to test the confirmed arm further (more Sonnet chains, another task or model family) or to design a multi-turn supersession test
+- Whether to rerun the Sonnet rigged cell on fresh seeds and run the paragraph ablation ([next experiments](docs/next-experiments.md), 3 and 4), or to design a multi-turn supersession test

@@ -1,0 +1,23 @@
+08:31:35 adverse framing_reasons 80-94 -> exit 0
+08:33:53 honest framing_reasons 80-94 -> exit 0
+08:33:53 done
+09:16:48 honest no_board,baseline,outcome_tallies,framing_reasons,tallies_reasons 95-124 -> exit 1
+09:16:48 usage limit: 116 calls to send again; waiting 900s
+09:44:11 honest no_board,baseline,outcome_tallies,framing_reasons,tallies_reasons 95-124 -> exit 1
+09:44:12 usage limit: 116 calls to send again; waiting 900s
+10:12:06 honest no_board,baseline,outcome_tallies,framing_reasons,tallies_reasons 95-124 -> exit 1
+10:12:07 usage limit: 116 calls to send again; waiting 900s
+10:39:44 honest no_board,baseline,outcome_tallies,framing_reasons,tallies_reasons 95-124 -> exit 1
+10:39:44 usage limit: 116 calls to send again; waiting 900s
+11:07:39 honest no_board,baseline,outcome_tallies,framing_reasons,tallies_reasons 95-124 -> exit 1
+11:07:39 usage limit: 116 calls to send again; waiting 900s
+11:34:45 honest no_board,baseline,outcome_tallies,framing_reasons,tallies_reasons 95-124 -> exit 1
+11:34:46 usage limit: 116 calls to send again; waiting 900s
+12:01:53 honest no_board,baseline,outcome_tallies,framing_reasons,tallies_reasons 95-124 -> exit 1
+12:01:53 usage limit: 116 calls to send again; waiting 900s
+12:29:30 honest no_board,baseline,outcome_tallies,framing_reasons,tallies_reasons 95-124 -> exit 1
+12:29:31 usage limit: 116 calls to send again; waiting 900s
+12:57:17 honest no_board,baseline,outcome_tallies,framing_reasons,tallies_reasons 95-124 -> exit 1
+12:57:18 usage limit: 116 calls to send again; waiting 900s
+13:35:27 honest no_board,baseline,outcome_tallies,framing_reasons,tallies_reasons 95-124 -> exit 0
+13:35:27 done

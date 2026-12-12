@@ -2,7 +2,7 @@
 
 *Draft, 12 December 2026. A follow-up to Anthropic's [The political economy of multi-agent governance](https://www.anthropic.com/research/multi-agent-governance) (Hall, Wang, Zou, McCain and Ganguli, 9 December 2026).*
 
-**Summary.** In Anthropic's study, agents who shared a message board herded onto a wrong answer more often than agents who worked alone. I tested whether that can be fixed by making agents more discerning about each other. My pre-registered test failed: no single fix worked. A combination found afterwards, then confirmed on fresh seeds and on a second model, did work. Showing agents a count of the first-hand evidence, and giving them one sentence on why a colleague's conclusion is not evidence, turned a harmful board into a useful one for Claude Sonnet 5.5 when the evidence was honest. Neither part did it alone.
+**Summary.** In Anthropic's study, agents who shared a message board herded onto a wrong answer more often than agents who worked alone. I tested whether that can be fixed by making agents more discerning about each other. My pre-registered test failed: no single fix worked. A fix found afterwards did work, and held on fresh seeds and on a second model. One paragraph on why a colleague's conclusion is not evidence made a shared board useful for Claude Sonnet 5.5 when the evidence was honest, in two separate sets of chains. On Claude Haiku 5.5 it needed a count of the first-hand evidence beside it, and then only made the board harmless. Whether that count adds anything on Sonnet is unsettled: two sets of chains disagree.
 
 ## Where the idea came from
 
@@ -47,8 +47,25 @@ Haiku: 40 chains per cell, runs 40 to 79; the paragraph alone ran on Haiku only 
 - **On Haiku the combination makes the board harmless.** It is 21.5 and 32.5 points better than the shared board and level with no board on both kinds of chain. That was the pre-registered claim, and it passed, narrowly on one margin.
 - **On Sonnet with honest evidence it makes the board useful.** Eleven percent wrong against 31% with no board (a difference of 20 points, 95% interval 6 to 30). This is the only cell in the whole program where a team clearly did better together than apart.
 - **On Sonnet with rigged evidence the board still hurts.** The combination beats the shared board by 11 points and is still 22 points worse than no board.
-- **On Sonnet neither part works alone.** The paragraph without the ledger is level with the shared board on rigged chains and level with no board on honest ones; the combination beats it by 13 and 16 points (intervals 6 to 19 and 8 to 25).
+- **On these Sonnet chains the ledger adds to the paragraph.** The paragraph without the ledger is level with the shared board on rigged chains and level with no board on honest ones; the combination beats it by 13 and 16 points (intervals 6 to 19 and 8 to 25). The replication below does not bear this out on honest evidence.
 - **On Sonnet the paragraph does more of the work.** Adding it to the ledger removes about 40 points of error on both kinds of chain (rigged: 42, interval 27 to 57; honest: 39, interval 25 to 52). On Haiku it adds 14 points on rigged chains and nothing on honest ones.
+
+## The replication
+
+The Sonnet honest-evidence result rested on 15 chains, so I reran it on 30 fresh ones (runs 95 to 124) with all five arms named in advance.
+
+| Arm | Sonnet, honest, 30 fresh chains |
+| --- | --- |
+| No board | 33% |
+| Shared board | 24% |
+| Ledger alone | 30% |
+| Paragraph alone | 14% |
+| Ledger plus the paragraph | 19% |
+
+- **The useful board replicates.** The combination is 14.5 points better than no board (95% interval 6 to 22), which was the pre-registered test. The paragraph alone is 19 points better (11 to 27).
+- **The ledger's contribution does not.** Here the paragraph alone beats the combination by 5 points (1 to 9); on the first 15 chains the combination won by 16. So on honest evidence I cannot say the ledger adds anything for Sonnet.
+- **The board's harm does not replicate for Sonnet on honest evidence.** The plain shared board is 9 points better than no board here, not separated from it; on the first 15 chains it was 14 points worse, also not separated.
+- **The paragraph is the consistent part.** In both sets of chains, the two arms with it beat the two without it.
 
 ## What Sonnet was doing without the paragraph
 
@@ -59,7 +76,7 @@ What passed down the board was an argument: that rejections are diagnostic and a
 ## What this does not show
 
 - **The pre-registered test failed.** The result here comes from a follow-up chosen after seeing the data. It was then confirmed on fresh seeds and carried to a second model, but the Sonnet ledger-alone arm was added after I had seen the other Sonnet arms.
-- **Small cells.** The Sonnet figures rest on 15 chains each.
+- **Small cells.** Every Sonnet figure for rigged chains rests on 15 chains, and the two sets of honest chains differ by more than their intervals suggest: the shared board left 45% wrong in one and 24% in the other.
 - **One task, one wording, two models from one family.** The scenario's documentation leans toward the wrong answer, which is part of why honest chains herd.
 - **A paragraph is not a disposition.** I tested an instruction in the prompt. Ricard's claim is about a trained trait, and nothing here tests training.
 - **A different backend.** Every call went through Claude Code on a subscription, not the API as in the paper, which adds prompt text and carries the reply schema as a tool. The paper's no-board and shared-board figures for Haiku were reproduced within 5 points; its quotes-only figure was not.
@@ -70,7 +87,7 @@ The plan's second stage asked whether a single agent keeps following a rule afte
 
 ## Data and code
 
-Everything is public: the [pre-registration](https://github.com/electronjoe/multi-agent-political-economy/blob/main/PREREGISTRATION.md), with each amendment dated before the run it affects; the [fork of the harness](https://github.com/electronjoe/multi-agent-political-economy); and the [reports and every call's record](https://github.com/electronjoe/discerning-agents). The [Stage 1 report](stage1-report.md) gives every arm with its interval, including the ones that failed. Costs came to about $124 at API list prices. The experiments were run with Claude Code.
+Everything is public: the [pre-registration](https://github.com/electronjoe/multi-agent-political-economy/blob/main/PREREGISTRATION.md), with each amendment dated before the run it affects; the [fork of the harness](https://github.com/electronjoe/multi-agent-political-economy); and the [reports and every call's record](https://github.com/electronjoe/discerning-agents). The [Stage 1 report](stage1-report.md) gives every arm with its interval, including the ones that failed. Costs came to about $256 at API list prices. The experiments were run with Claude Code.
 
 ## Sources
 
