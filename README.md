@@ -4,20 +4,29 @@ A staged, small-budget research program on multi-agent governance. It tests one 
 
 The frame is the distinction between empathy and compassion in Matthieu Ricard's *Altruism*, made testable through Tania Singer's work on mirroring versus discernment and Governatori and Rotolo's work on defeasible rules.
 
+## Results so far (12 December 2026)
+
+- **Stage 1, cascades: the pre-registered test failed.** No single discernment mechanism let agents use a shared board without herding, and the board harmed even when the evidence was honest.
+- **A follow-up found afterwards did work,** was confirmed on fresh seeds, and carried to a second model. A ledger of first-hand evidence plus one paragraph on why a colleague's conclusion is not evidence made the board harmless for Claude Haiku 5.5. For Claude Sonnet 5.5 on honest evidence it made the board useful (11% of workers wrong against 31% with no board), and the paragraph, not the ledger, did the work. On rigged evidence the board still harmed Sonnet.
+- **Stage 2, supersession: stop.** In single-prompt form, neither model followed an overridden rule in more than 1% of replies in any rulebook format, so Stage 3 was not run.
+- **Spend:** about $124 at API list prices, run on a Claude subscription through Claude Code.
+
+The [draft post](docs/stage1-post.md) is the short account; the reports below give every arm with its interval.
+
 ## Documents
 
 - [Research plan](docs/discerning-agents-research-plan.md): thesis, stages, gates, budget and analysis standards
 - [Stage 0 report](docs/stage0-report.md): harness setup, scripted runs, spend counter, the cost probe and the budget update
-- [Stage 1 post (draft)](docs/stage1-post.md): a short account of the cascade result, with charts
-- [Stage 1 report](docs/stage1-report.md): the result, a negative finding
-- [Stage 2 report](docs/stage2-report.md): the result, also negative
-- [Stage 2 data](data/stage2/): every reply's record, and the spend ledger
-- [Stage 1 data](data/stage1/): every call's record, and the spend ledger
+- [Stage 1 post (draft)](docs/stage1-post.md): a short account of the cascade result, with two [charts](docs/figures/)
+- [Stage 1 report](docs/stage1-report.md): the failed pre-registered test, the follow-up arm, its confirmation and the Sonnet runs
+- [Stage 2 report](docs/stage2-report.md): the supersession benchmark, a negative result
 - [Stage 0 data](data/stage0/): the probe's spend ledger, cascade records and rulebook summaries
+- [Stage 1 data](data/stage1/): every call's record, the run logs and the spend ledger
+- [Stage 2 data](data/stage2/): every reply's record, and the spend ledger
 
 ## Code
 
-The experiments run in a fork of the paper's harness, [electronjoe/multi-agent-political-economy](https://github.com/electronjoe/multi-agent-political-economy). It adds a spend counter with hard caps, a cost-probe script and a backend that runs on a Claude subscription through Claude Code, and it holds the [pre-registration](https://github.com/electronjoe/multi-agent-political-economy/blob/main/PREREGISTRATION.md) of each stage's metrics, arms and stop conditions.
+The experiments run in a fork of the paper's harness, [electronjoe/multi-agent-political-economy](https://github.com/electronjoe/multi-agent-political-economy). It adds a spend counter with hard caps, a cost-probe script, a backend that runs on a Claude subscription through Claude Code, the Stage 1 arms and the Stage 2 benchmark, and it holds the [pre-registration](https://github.com/electronjoe/multi-agent-political-economy/blob/main/PREREGISTRATION.md) of each stage's metrics, arms and stop conditions.
 
 ## Reproducing the results
 
@@ -30,16 +39,18 @@ The experiments run in a fork of the paper's harness, [electronjoe/multi-agent-p
 
 Each stage answers one question, has a spending cap, and ends in a go or stop decision.
 
-| Stage | Question | Cap (USD) | Status |
-| --- | --- | --- | --- |
-| 0. Setup | Does the public harness run, and what does one call cost? | 2 | Done: gate passed. Probe ran on a Claude subscription; $0.15 notional |
-| 1. Cascades | Can a discernment mechanism keep a shared board's benefit without its herding? | 40 | Done: stop. No arm passed the pre-registered test; a follow-up arm that makes the board harmless was confirmed on fresh seeds; on Sonnet it beats no board on honest evidence and stays harmful on rigged evidence; $118.08 notional of a cap raised to $125. See the [report](docs/stage1-report.md) |
-| 2. Supersession | Do agents keep following overridden rules, and does a defeasible format stop it? | 15 | Done: stop. Under 1% stale-rule replies in every format; $5.74 notional. See the [report](docs/stage2-report.md) |
-| 3. Rulebook | Does a defeasible rulebook keep a team effective when conditions change? | 150 | Not run: Stage 2 did not pass |
-| 4. Conflict | Do reputation and reciprocity matter once agents' interests conflict? | 50 | Unscoped |
+| Stage | Question | Cap (USD) | Notional spend (USD) | Status |
+| --- | --- | --- | --- | --- |
+| 0. Setup | Does the public harness run, and what does one call cost? | 2 | 0.15 | Done: gate passed |
+| 1. Cascades | Can a discernment mechanism keep a shared board's benefit without its herding? | 40, raised to 125 for the Sonnet runs | 118.08 | Done: stop on the pre-registered test. A follow-up arm was confirmed on fresh seeds and on Sonnet. See the [report](docs/stage1-report.md) |
+| 2. Supersession | Do agents keep following overridden rules, and does a defeasible format stop it? | 15 | 5.74 | Done: stop. Under 1% stale-rule replies in every format. See the [report](docs/stage2-report.md) |
+| 3. Rulebook | Does a defeasible rulebook keep a team effective when conditions change? | 150 | 0 | Not run: Stage 2 did not pass |
+| 4. Conflict | Do reputation and reciprocity matter once agents' interests conflict? | 50 | 0 | Unscoped |
 
-Stages 1 and 2 carry the thesis and together cost about $57. The full program is capped at $257.
+Stages 1 and 2 carry the thesis. They were planned at about $57 and came to $123.82 notional, because the Stage 1 follow-up, its confirmation and the Sonnet runs were added; the program's total so far is $123.97.
 
 ## Decisions outstanding
 
-- Choose the first publication venue
+- Choose the first publication venue for the [draft post](docs/stage1-post.md)
+- Check the 40 Stage 2 scenarios by hand; they were drafted by a model
+- Whether to test the confirmed arm further (more Sonnet chains, another task or model family) or to design a multi-turn supersession test
