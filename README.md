@@ -20,6 +20,7 @@ The [draft post](docs/stage1-post.md) is the short account; the reports below gi
 - [Stage 1 post (draft)](docs/stage1-post.md): a short account of the cascade result, with two [charts](docs/figures/)
 - [Stage 1 report](docs/stage1-report.md): the failed pre-registered test, the follow-up arm, its confirmation and the Sonnet runs
 - [Stage 2 report](docs/stage2-report.md): the supersession benchmark, a negative result
+- [Next experiments](docs/next-experiments.md): three follow-ups to the Stage 1 post; two started on 12 December 2026
 - [Stage 0 data](data/stage0/): the probe's spend ledger, cascade records and rulebook summaries
 - [Stage 1 data](data/stage1/): every call's record, the run logs and the spend ledger
 - [Stage 2 data](data/stage2/): every reply's record, and the spend ledger
