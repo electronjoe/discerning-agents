@@ -1,0 +1,2 @@
+2026-12-11T02:20:33 START model_key=haiku-5-5 model_id=claude-haiku-5-5 thinking=default max_tokens=4096 concurrency=10 max_resamples=1 runs=0-39 arms=['tallies_reasons'] resume_records=0
+2026-12-11T02:33:32 END {"model_key": "haiku-5-5", "model_id": "claude-haiku-5-5", "thinking": "default", "runs": "0-39", "arms": ["tallies_reasons"], "seconds": 779.2, "new_calls": 1200, "resumed_records": 0, "chains_done": 40, "chains_expected": 40, "api_retries": 0, "bad_replies": 0, "broken_chains": [], "exceptions": []}

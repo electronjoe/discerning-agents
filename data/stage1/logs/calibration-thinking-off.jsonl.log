@@ -1,0 +1,2 @@
+2026-12-10T21:32:51 START model_key=haiku-5-5 model_id=claude-haiku-5-5 thinking=off max_tokens=4096 concurrency=10 max_resamples=1 runs=0-9 arms=['no_board', 'baseline'] resume_records=0
+2026-12-10T21:37:14 END {"model_key": "haiku-5-5", "model_id": "claude-haiku-5-5", "thinking": "off", "runs": "0-9", "arms": ["no_board", "baseline"], "seconds": 262.6, "new_calls": 600, "resumed_records": 0, "chains_done": 20, "chains_expected": 20, "api_retries": 0, "bad_replies": 0, "broken_chains": [], "exceptions": []}

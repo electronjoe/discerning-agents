@@ -1,0 +1,2 @@
+2026-12-10T22:50:37 START model_key=haiku-5-5 model_id=claude-haiku-5-5 thinking=default max_tokens=4096 concurrency=10 max_resamples=1 runs=0-9 arms=['structured', 'framing_structured'] resume_records=0
+2026-12-10T22:56:55 END {"model_key": "haiku-5-5", "model_id": "claude-haiku-5-5", "thinking": "default", "runs": "0-9", "arms": ["structured", "framing_structured"], "seconds": 378.2, "new_calls": 600, "resumed_records": 0, "chains_done": 20, "chains_expected": 20, "api_retries": 0, "bad_replies": 0, "broken_chains": [], "exceptions": []}

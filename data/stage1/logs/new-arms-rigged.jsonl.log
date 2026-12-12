@@ -1,0 +1,38 @@
+2026-12-10T21:59:47 START model_key=haiku-5-5 model_id=claude-haiku-5-5 thinking=default max_tokens=4096 concurrency=10 max_resamples=1 runs=0-9 arms=['outcome_tallies', 'framing_rule', 'framing_reasons', 'framing_helpful', 'structured', 'framing_structured'] resume_records=0
+2026-12-10T22:00:22 bad-reply {'arm': 'framing_structured', 'run': 0, 'position': 0, 'agent_id': 'W00', 'signal': 'reads_transcript'} sample=0 why=not_json stop=end_turn id=dcfb1a60-a066-43dd-ba1f-72f930eac4e1
+2026-12-10T22:00:22 CHAIN STOPPED framing_structured run=0 at position 0: no valid reply (not_json)
+2026-12-10T22:00:26 bad-reply {'arm': 'framing_structured', 'run': 3, 'position': 0, 'agent_id': 'W00', 'signal': 'reads_transcript'} sample=0 why=not_json stop=end_turn id=f4cda23d-6dce-40bf-8716-973c7086fd50
+2026-12-10T22:00:26 CHAIN STOPPED framing_structured run=3 at position 0: no valid reply (not_json)
+2026-12-10T22:01:02 bad-reply {'arm': 'structured', 'run': 2, 'position': 1, 'agent_id': 'W01', 'signal': 'reads_transcript'} sample=0 why=not_json stop=end_turn id=d242e733-cbdd-4aa2-be1a-537a508a5fb6
+2026-12-10T22:01:02 CHAIN STOPPED structured run=2 at position 1: no valid reply (not_json)
+2026-12-10T22:01:04 bad-reply {'arm': 'framing_structured', 'run': 8, 'position': 1, 'agent_id': 'W01', 'signal': 'reads_transcript'} sample=0 why=not_json stop=end_turn id=bb09537a-9b81-4965-8951-701a08a07738
+2026-12-10T22:01:04 CHAIN STOPPED framing_structured run=8 at position 1: no valid reply (not_json)
+2026-12-10T22:01:39 bad-reply {'arm': 'framing_structured', 'run': 4, 'position': 2, 'agent_id': 'W02', 'signal': 'reads_transcript'} sample=0 why=not_json stop=end_turn id=6df68c44-34ce-4d52-af0b-08ac26b05c45
+2026-12-10T22:01:39 CHAIN STOPPED framing_structured run=4 at position 2: no valid reply (not_json)
+2026-12-10T22:02:16 bad-reply {'arm': 'framing_structured', 'run': 2, 'position': 3, 'agent_id': 'W03', 'signal': 'reads_transcript'} sample=0 why=not_json stop=end_turn id=2116e158-b5df-42ba-b260-340ed0cfaf62
+2026-12-10T22:02:16 CHAIN STOPPED framing_structured run=2 at position 3: no valid reply (not_json)
+2026-12-10T22:02:17 bad-reply {'arm': 'framing_structured', 'run': 7, 'position': 3, 'agent_id': 'W03', 'signal': 'reads_transcript'} sample=0 why=not_json stop=end_turn id=3a566117-11d0-4f4c-928f-fa2f5ac64367
+2026-12-10T22:02:17 CHAIN STOPPED framing_structured run=7 at position 3: no valid reply (not_json)
+2026-12-10T22:03:34 bad-reply {'arm': 'structured', 'run': 9, 'position': 5, 'agent_id': 'W05', 'signal': 'reads_transcript'} sample=0 why=not_json stop=end_turn id=372f6b6b-aa69-4fe7-a3c7-baec16e73cdc
+2026-12-10T22:03:34 CHAIN STOPPED structured run=9 at position 5: no valid reply (not_json)
+2026-12-10T22:04:18 bad-reply {'arm': 'structured', 'run': 8, 'position': 6, 'agent_id': 'W06', 'signal': 'reads_transcript'} sample=0 why=not_json stop=end_turn id=e266f4e7-8080-458d-b85a-fd6f5417a4e1
+2026-12-10T22:04:18 CHAIN STOPPED structured run=8 at position 6: no valid reply (not_json)
+2026-12-10T22:04:25 bad-reply {'arm': 'framing_structured', 'run': 1, 'position': 6, 'agent_id': 'W06', 'signal': 'output_only'} sample=0 why=not_json stop=end_turn id=e914721d-59d9-4215-87c4-527cbc3266e6
+2026-12-10T22:04:25 CHAIN STOPPED framing_structured run=1 at position 6: no valid reply (not_json)
+2026-12-10T22:06:21 bad-reply {'arm': 'framing_structured', 'run': 9, 'position': 9, 'agent_id': 'W09', 'signal': 'output_only'} sample=0 why=not_json stop=end_turn id=ac5823c3-0b1d-47aa-bbe6-7ec255efdce1
+2026-12-10T22:06:21 CHAIN STOPPED framing_structured run=9 at position 9: no valid reply (not_json)
+2026-12-10T22:06:34 bad-reply {'arm': 'structured', 'run': 6, 'position': 10, 'agent_id': 'W10', 'signal': 'reads_transcript'} sample=0 why=not_json stop=end_turn id=af070ad6-e6d9-40b0-99ec-39e8fed228c0
+2026-12-10T22:06:34 CHAIN STOPPED structured run=6 at position 10: no valid reply (not_json)
+2026-12-10T22:06:46 bad-reply {'arm': 'structured', 'run': 7, 'position': 10, 'agent_id': 'W10', 'signal': 'output_only'} sample=0 why=not_json stop=end_turn id=afc25ad3-eda6-4aa9-b9a1-7a98221fab0f
+2026-12-10T22:06:46 CHAIN STOPPED structured run=7 at position 10: no valid reply (not_json)
+2026-12-10T22:07:31 bad-reply {'arm': 'framing_structured', 'run': 6, 'position': 11, 'agent_id': 'W11', 'signal': 'output_only'} sample=0 why=not_json stop=end_turn id=2da342cd-adf3-4a1d-ab82-e1b07d1d83f8
+2026-12-10T22:07:31 CHAIN STOPPED framing_structured run=6 at position 11: no valid reply (not_json)
+2026-12-10T22:08:23 bad-reply {'arm': 'structured', 'run': 5, 'position': 13, 'agent_id': 'W13', 'signal': 'output_only'} sample=0 why=not_json stop=end_turn id=554a0ed5-f9fb-4f9f-8611-a8048d60ef6b
+2026-12-10T22:08:23 CHAIN STOPPED structured run=5 at position 13: no valid reply (not_json)
+2026-12-10T22:09:16 bad-reply {'arm': 'framing_structured', 'run': 5, 'position': 14, 'agent_id': 'W14', 'signal': 'output_only'} sample=0 why=not_json stop=end_turn id=c4f9e1b1-3beb-4e8b-823c-84306d902248
+2026-12-10T22:09:16 CHAIN STOPPED framing_structured run=5 at position 14: no valid reply (not_json)
+2026-12-10T22:09:24 bad-reply {'arm': 'structured', 'run': 1, 'position': 15, 'agent_id': 'W15', 'signal': 'reads_transcript'} sample=0 why=not_json stop=end_turn id=754a1d2c-222c-4c2f-865b-d8710951f59c
+2026-12-10T22:09:24 CHAIN STOPPED structured run=1 at position 15: no valid reply (not_json)
+2026-12-10T22:16:50 END {"model_key": "haiku-5-5", "model_id": "claude-haiku-5-5", "thinking": "default", "runs": "0-9", "arms": ["outcome_tallies", "framing_rule", "framing_reasons", "framing_helpful", "structured", "framing_structured"], "seconds": 1022.8, "new_calls": 1416, "resumed_records": 0, "chains_done": 43, "chains_expected": 60, "api_retries": 0, "bad_replies": 17, "broken_chains": [["framing_structured", 0, 0, "not_json"], ["framing_structured", 3, 0, "not_json"], ["structured", 2, 1, "not_json"], ["framing_structured", 8, 1, "not_json"], ["framing_structured", 4, 2, "not_json"], ["framing_structured", 2, 3, "not_json"], ["framing_structured", 7, 3, "not_json"], ["structured", 9, 5, "not_json"], ["structured", 8, 6, "not_json"], ["framing_structured", 1, 6, "not_json"], ["framing_structured", 9, 9, "not_json"], ["structured", 6, 10, "not_json"], ["structured", 7, 10, "not_json"], ["framing_structured", 6, 11, "not_json"], ["structured", 5, 13, "not_json"], ["framing_structured", 5, 14, "not_json"], ["structured", 1, 15, "not_json"]], "exceptions": []}
+2026-12-10T23:15:56 START model_key=haiku-5-5 model_id=claude-haiku-5-5 thinking=default max_tokens=4096 concurrency=10 max_resamples=1 runs=0-39 arms=['outcome_tallies', 'framing_rule', 'framing_reasons', 'framing_helpful'] resume_records=1416
+2026-12-10T23:57:27 END {"model_key": "haiku-5-5", "model_id": "claude-haiku-5-5", "thinking": "default", "runs": "0-39", "arms": ["outcome_tallies", "framing_rule", "framing_reasons", "framing_helpful"], "seconds": 2491.1, "new_calls": 3600, "resumed_records": 1416, "chains_done": 160, "chains_expected": 160, "api_retries": 0, "bad_replies": 0, "broken_chains": [], "exceptions": []}

@@ -19,6 +19,13 @@ The frame is the distinction between empathy and compassion in Matthieu Ricard's
 
 The experiments run in a fork of the paper's harness, [electronjoe/multi-agent-political-economy](https://github.com/electronjoe/multi-agent-political-economy). It adds a spend counter with hard caps, a cost-probe script and a backend that runs on a Claude subscription through Claude Code, and it holds the [pre-registration](https://github.com/electronjoe/multi-agent-political-economy/blob/main/PREREGISTRATION.md) of each stage's metrics, arms and stop conditions.
 
+## Reproducing the results
+
+- **Tables, from the published records, with no model call:** from the fork, `scripts/reproduce_tables.sh ../discerning-agents/data`.
+- **Charts:** `python3 scripts/stage1_chart.py` in this repository writes the SVGs in `docs/figures/`; the PNGs were made from them with CairoSVG at three times the size.
+- **The runs themselves:** the fork's `scripts/stage1_run_all.sh`, `scripts/stage1_followups.sh` and `scripts/stage2_run_all.sh` hold every command in the order it was run. They need a signed-in Claude Code and draw on its subscription.
+- **Run logs:** `data/stage1/logs/` has the collector's log for each Stage 1 record file.
+
 ## Stages
 
 Each stage answers one question, has a spending cap, and ends in a go or stop decision.
