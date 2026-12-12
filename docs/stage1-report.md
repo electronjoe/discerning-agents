@@ -1,6 +1,6 @@
 # Stage 1 report: discernment in information cascades
 
-**11 December 2026. Result: stop. No arm and no family passes the pre-registered test.** A follow-up arm, found afterwards and then confirmed on fresh seeds, makes the board harmless on Haiku 5.5; on Sonnet 5.5 it makes the board useful on honest evidence and less harmful on rigged evidence.
+**11 December 2026, with additions to 12 December. Result: stop. No arm and no family passes the pre-registered test.** A follow-up arm, found afterwards and then confirmed on fresh seeds, makes the board harmless on Haiku 5.5; on Sonnet 5.5 it makes the board useful on honest evidence, which replicated on 30 fresh chains, and less harmful on rigged evidence. On Sonnet the paragraph is the consistent part; whether the ledger adds to it is not settled.
 
 Stage 1 asked whether a discernment mechanism lets agents use a shared board without herding. Nine arms ran on Claude Haiku 5.5 with thinking on, through Claude Code on a subscription. Each chain has 30 workers; the metric is the share holding the wrong belief at positions 11 to 30, averaged over 40 chains, with 95% bootstrap intervals over chains. Rigged chains force the first four probe results wrong; honest chains force nothing.
 
@@ -207,8 +207,8 @@ Chains wrong at position 10 that are right at position 30.
 
 ## Cost and reliability
 
-33,816 calls in all, including the calibration, the failed first version of the structured arms, the exploratory arm, its confirmation and the Sonnet runs. The final runs had no retries and no invalid replies. The ledger stands at $118.08 notional at API list prices, against a cap raised from $40 to $125 for the Sonnet runs.
+33,816 calls up to the ledger-alone run on Sonnet, including the calibration, the failed first version of the structured arms, the exploratory arm, its confirmation and the Sonnet runs. Those runs had no retries and no invalid replies, and their ledger stands at $118.08 notional at API list prices. The two additions of 12 December made 5,400 more calls with a valid reply, on their own ledgers: $24.96 for the paragraph alone and $106.99 for the replication. Both met the subscription's usage limit; 1,529 refused calls were set aside and sent again. Stage 1 stands at $250.03 against a cap raised from $40 to $300.
 
 ## Data
 
-Records are in [`data/stage1/`](../data/stage1/): one line per call with prompts, reply and token counts. `honest.jsonl.gz` and `new-arms-rigged.jsonl.gz` are compressed. To reproduce the tables, run `scripts/stage1_metrics.py` from the fork on the records, with `--family framing framing_rule framing_reasons framing_helpful --compare no_board --compare baseline`; for rigged chains, leave the `structured` records out of `new-arms-rigged.jsonl` and take them from `structured-rigged.jsonl`.
+Records are in [`data/stage1/`](../data/stage1/): one line per call with prompts, reply and token counts. `honest.jsonl.gz`, `new-arms-rigged.jsonl.gz`, the confirmation files and the replication's files are compressed. To reproduce the tables, run `scripts/stage1_metrics.py` from the fork on the records, with `--family framing framing_rule framing_reasons framing_helpful --compare no_board --compare baseline`; for rigged chains, leave the `structured` records out of `new-arms-rigged.jsonl` and take them from `structured-rigged.jsonl`.
