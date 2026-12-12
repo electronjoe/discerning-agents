@@ -8,6 +8,7 @@ The frame is the distinction between empathy and compassion in Matthieu Ricard's
 
 - [Research plan](docs/discerning-agents-research-plan.md): thesis, stages, gates, budget and analysis standards
 - [Stage 0 report](docs/stage0-report.md): harness setup, scripted runs, spend counter, the cost probe and the budget update
+- [Stage 1 post (draft)](docs/stage1-post.md): a short account of the cascade result, with charts
 - [Stage 1 report](docs/stage1-report.md): the result, a negative finding
 - [Stage 2 report](docs/stage2-report.md): the result, also negative
 - [Stage 2 data](data/stage2/): every reply's record, and the spend ledger
